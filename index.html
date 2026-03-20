@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Basic Search App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Search App 🔍</h1>
+
+        <input type="text" id="searchInput" placeholder="Search items..." onkeyup="searchItem()">
+
+        <ul id="itemList">
+            <li>Apple</li>
+            <li>Banana</li>
+            <li>Mango</li>
+            <li>Orange</li>
+            <li>Pineapple</li>
+            <li>Grapes</li>
+            <li>Strawberry</li>
+            <li>Watermelon</li>
+        </ul>
+    </div>
+
+    <script>
+        function searchItem() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let items = document.querySelectorAll("#itemList li");
+
+            items.forEach(item => {
+                let text = item.textContent.toLowerCase();
+                if (text.includes(input)) {
+                    item.style.display = "";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
